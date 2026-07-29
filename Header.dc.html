@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-ee59d8b7-14b4-43bf-8ccd-61e9167bfb44/styles.css">
+<script src="_ds/modernist-ee59d8b7-14b4-43bf-8ccd-61e9167bfb44/_ds_bundle.js"></script>
+</helmet>
+<header style="border-bottom:2px solid var(--color-divider);background:var(--color-bg);position:sticky;top:0;z-index:50;">
+<nav class="nav" aria-label="Primary" style="max-width:1240px;margin:0 auto;padding:14px clamp(20px,5vw,40px);flex-wrap:wrap;row-gap:10px;column-gap:22px;">
+<a href="index.dc.html" style="font-family:var(--font-heading);font-weight:800;font-size:21px;letter-spacing:-0.02em;color:var(--color-text);text-decoration:none;margin-right:auto;">Blueharbour</a>
+<sc-for list="{{ navItems }}" as="item" hint-placeholder-count="6">
+<a href="{{ item.href }}" aria-current="{{ item.ariaCurrent }}" style="padding:8px 2px;font-weight:600;">{{ item.label }}</a>
+</sc-for>
+<a href="contact.dc.html#contact-form" class="btn btn-primary">{{ ctaLabel }}</a>
+</nav>
+</header>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:88},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;about&quot;,&quot;services&quot;,&quot;portfolio&quot;,&quot;blog&quot;,&quot;contact&quot;]},&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Book a Free Call&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    var active = this.props.active || 'home';
+    var items = [
+      {key:'home', label:'Home', href:'index.dc.html'},
+      {key:'about', label:'About', href:'about.dc.html'},
+      {key:'services', label:'Services', href:'services.dc.html'},
+      {key:'portfolio', label:'Portfolio', href:'portfolio.dc.html'},
+      {key:'blog', label:'Blog', href:'blog.dc.html'},
+      {key:'contact', label:'Contact', href:'contact.dc.html'}
+    ];
+    var navItems = items.map(function(it){
+      return { label: it.label, href: it.href, ariaCurrent: it.key === active ? 'page' : undefined };
+    });
+    return { navItems: navItems, ctaLabel: this.props.ctaLabel || 'Book a Free Call' };
+  }
+}
+</script>
+</body>
+</html>
